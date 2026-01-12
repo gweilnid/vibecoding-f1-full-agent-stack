@@ -1,0 +1,387 @@
+/* F1 Race Analyst - Premium Dark Theme */
+
+:root {
+  /* F1 Racing Colors */
+  --f1-red: #e10600;
+  --f1-red-dark: #b80500;
+  --f1-black: #15151e;
+  --f1-dark: #1f1f27;
+  --f1-gray: #38383f;
+  --f1-light: #f1f1f1;
+  --f1-accent: #00d2be; /* Teal accent like Mercedes */
+  
+  /* Gradients */
+  --gradient-red: linear-gradient(135deg, #e10600 0%, #ff4136 100%);
+  --gradient-dark: linear-gradient(180deg, #1f1f27 0%, #15151e 100%);
+  --gradient-card: linear-gradient(145deg, rgba(56, 56, 63, 0.4) 0%, rgba(31, 31, 39, 0.6) 100%);
+  
+  /* Shadows */
+  --shadow-glow: 0 0 40px rgba(225, 6, 0, 0.3);
+  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.4);
+  
+  /* Typography */
+  --font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family);
+  background: var(--f1-black);
+  color: var(--f1-light);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* App Container */
+.app {
+  min-height: 100vh;
+  background: var(--gradient-dark);
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Racing stripes background */
+.app::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--gradient-red);
+  z-index: 100;
+}
+
+/* Header */
+.header {
+  padding: 2rem;
+  text-align: center;
+  position: relative;
+}
+
+.header h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #fff 0%, #ccc 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 0.5rem;
+}
+
+.header h1 span {
+  background: var(--gradient-red);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.header .subtitle {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 1.1rem;
+  font-weight: 300;
+}
+
+/* Main Content */
+.main-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem 4rem;
+}
+
+/* Form Card */
+.form-card {
+  background: var(--gradient-card);
+  border-radius: 24px;
+  padding: 2.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  box-shadow: var(--shadow-card);
+  margin-bottom: 2rem;
+}
+
+.form-card h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.form-card h2::before {
+  content: '';
+  width: 4px;
+  height: 24px;
+  background: var(--f1-red);
+  border-radius: 2px;
+}
+
+/* Form Grid */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+/* Form Group */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-group label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.7);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.form-group select {
+  appearance: none;
+  background: var(--f1-gray);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  font-size: 1rem;
+  color: var(--f1-light);
+  font-family: var(--font-family);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 20px;
+  padding-right: 3rem;
+}
+
+.form-group select:hover {
+  border-color: var(--f1-red);
+}
+
+.form-group select:focus {
+  outline: none;
+  border-color: var(--f1-red);
+  box-shadow: 0 0 0 3px rgba(225, 6, 0, 0.2);
+}
+
+/* Analyze Button */
+.analyze-btn {
+  width: 100%;
+  padding: 1.25rem 2rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  font-family: var(--font-family);
+  background: var(--gradient-red);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  position: relative;
+  overflow: hidden;
+}
+
+.analyze-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow);
+}
+
+.analyze-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.analyze-btn.loading {
+  background: var(--f1-gray);
+}
+
+/* Status Card */
+.status-card {
+  background: var(--gradient-card);
+  border-radius: 16px;
+  padding: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.status-indicator {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--f1-accent);
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.9); }
+}
+
+.status-card .message {
+  flex: 1;
+  font-size: 1rem;
+}
+
+/* Loading Animation */
+.loading-animation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 3rem;
+}
+
+.loading-animation .bar {
+  width: 4px;
+  height: 40px;
+  background: var(--f1-red);
+  border-radius: 2px;
+  animation: bars 0.8s ease-in-out infinite;
+}
+
+.loading-animation .bar:nth-child(2) { animation-delay: 0.1s; }
+.loading-animation .bar:nth-child(3) { animation-delay: 0.2s; }
+.loading-animation .bar:nth-child(4) { animation-delay: 0.3s; }
+.loading-animation .bar:nth-child(5) { animation-delay: 0.4s; }
+
+@keyframes bars {
+  0%, 100% { transform: scaleY(0.5); opacity: 0.5; }
+  50% { transform: scaleY(1); opacity: 1; }
+}
+
+/* Report Card */
+.report-card {
+  background: var(--gradient-card);
+  border-radius: 24px;
+  padding: 2.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  box-shadow: var(--shadow-card);
+}
+
+.report-card h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.report-card h2::before {
+  content: '';
+  width: 4px;
+  height: 24px;
+  background: var(--f1-accent);
+  border-radius: 2px;
+}
+
+/* Markdown Content */
+.report-content {
+  line-height: 1.8;
+}
+
+.report-content h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 2rem 0 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--f1-red);
+}
+
+.report-content h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 1.5rem 0 1rem;
+  color: var(--f1-accent);
+}
+
+.report-content h3 {
+  font-size: 1.25rem;
+  font-weight: 500;
+  margin: 1.25rem 0 0.75rem;
+}
+
+.report-content p {
+  margin-bottom: 1rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.report-content ul, .report-content ol {
+  margin-left: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.report-content li {
+  margin-bottom: 0.5rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.report-content strong {
+  color: var(--f1-light);
+  font-weight: 600;
+}
+
+.report-content code {
+  background: var(--f1-gray);
+  padding: 0.2em 0.4em;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+.report-content pre {
+  background: var(--f1-black);
+  padding: 1rem;
+  border-radius: 12px;
+  overflow-x: auto;
+  margin: 1rem 0;
+}
+
+/* Racing Flag Icon */
+.flag-icon {
+  font-size: 1.5rem;
+}
+
+/* Error State */
+.error-card {
+  background: rgba(225, 6, 0, 0.1);
+  border: 1px solid var(--f1-red);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.error-card h3 {
+  color: var(--f1-red);
+  margin-bottom: 0.5rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .header h1 {
+    font-size: 2rem;
+  }
+  
+  .form-card, .report-card {
+    padding: 1.5rem;
+    border-radius: 16px;
+  }
+  
+  .main-content {
+    padding: 0 1rem 2rem;
+  }
+}
